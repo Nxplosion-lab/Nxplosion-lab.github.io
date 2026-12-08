@@ -225,6 +225,8 @@ assert len(T) == 22, len(T)
 for loc, t in T.items():
     f = os.path.join(TX, loc + '.json')
     d = json.load(open(f, encoding='utf-8'))
+    if d.get('privacy_updated') == t['date']:
+        print('ya aplicado', loc); continue  # no se lanza dos veces (duplicaría textos)
     sep = '' if loc in NOSPACE else ' '
 
     def p36(x, loc=loc, t=t, sep=sep):
