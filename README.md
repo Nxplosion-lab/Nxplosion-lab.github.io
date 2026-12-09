@@ -4,7 +4,7 @@ Web pública de NXplosion Labs en 22 idiomas: el español en la raíz y cada idi
 La raíz abre sola el idioma del navegador; el selector de arriba guarda el que elijas.
 
 - Política de privacidad: https://nxplosion-lab.github.io/privacy.html (y /<idioma>/privacy.html)
-- Contacto: duk3x.dev@gmail.com
+- Contacto: hola@nxplosionlabs.com (web) · soporte@nxplosionlabs.com (apps, privacidad y Play). Los dos se reenvían al Gmail de Mr. J con Cloudflare Email Routing.
 
 ## Cambiar textos
 
