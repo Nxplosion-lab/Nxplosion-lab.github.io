@@ -17,7 +17,7 @@ SELECT ?juego ?nota ?titulo WHERE {
 
 def main():
     url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(CONSULTA)
-    req = urllib.request.Request(url, headers={"User-Agent": "PlatinumHunter/1.0 (https://nxplosion-lab.github.io; duk3x.dev@gmail.com)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "PlatinumHunter/1.0 (https://nxplosion-lab.github.io; hola@nxplosionlabs.com)"})
     with urllib.request.urlopen(req, timeout=120) as r:
         filas = json.load(r)["results"]["bindings"]
     juegos = {}
