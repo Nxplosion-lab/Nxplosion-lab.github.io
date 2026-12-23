@@ -216,6 +216,8 @@ def trozo_del_error(registro, max_lineas=30, ancho=160):
     """El trozo del registro donde está el error, limpio de horas y colores.
     Gradle cuenta la causa en «* What went wrong:», así que si está, se coge eso.
     Si no, las líneas de antes del primer «##[error]», que es donde Actions marca el fallo.
+    Si un paso ya había fallado antes de que Gradle hablara, la causa es ese primer «##[error]»:
+    lo de Gradle es un paso posterior que se ejecutó igualmente y tropezó con la consecuencia.
     Lo último del registro no sirve: son los pasos de limpieza que van después del fallo."""
     lineas = []
     for l in (registro or "").replace("\r\n", "\n").split("\n"):
@@ -225,7 +227,7 @@ def trozo_del_error(registro, max_lineas=30, ancho=160):
     # Solo la línea que Gradle escribe, no un script que cite el texto (el de Cookline lo busca con grep)
     gradle = next((i for i, l in enumerate(lineas) if l.lstrip().startswith("* What went wrong")), None)
     error = next((i for i, l in enumerate(lineas) if l.startswith("##[error]")), None)
-    if gradle is not None:
+    if gradle is not None and (error is None or gradle < error):
         # Los errores de Kotlin («e: …kt:12:5 …») salen antes del resumen de Gradle: se añaden detrás,
         # para que el trozo siga empezando por la causa
         kotlin = [l for l in lineas[:gradle] if l.startswith("e: ")][:10]

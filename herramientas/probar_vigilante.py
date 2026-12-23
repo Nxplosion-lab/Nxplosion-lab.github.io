@@ -131,6 +131,19 @@ COOKLINE = ("2026-11-04T10:00:00.0000000Z ##[group]Run grep -E '^e: |error:|FAIL
 tc = v.trozo_del_error(COOKLINE)
 comprobar("Cookline: un grep que cita «What went wrong» no cuenta como Gradle", tc[-1] == "##[error]Falta el secreto del recetario")
 comprobar("Cookline: no trae la limpieza de después", "Post job cleanup." not in tc)
+# Caso real de Cookline (21-12-2026): falta el secreto en el primer paso y un paso posterior de Gradle,
+# que se ejecuta igualmente, falla por la consecuencia. La causa es el primer error, no el de Gradle
+DOS_PASOS = ("2026-12-21T13:46:01.0000000Z ##[group]Run V=$(tr -d '\\r' < VERSION)\n"
+             "2026-12-21T13:46:01.0000000Z ##[endgroup]\n"
+             "2026-12-21T13:46:01.0000000Z ##[error]Falta el secreto RECETARIO_TOKEN\n"
+             "2026-12-21T13:46:01.0000000Z ##[error]Process completed with exit code 1.\n"
+             "2026-12-21T13:47:20.0000000Z * What went wrong:\n"
+             "2026-12-21T13:47:20.0000000Z Execution failed for task ':app:bajarRecetario'.\n"
+             "2026-12-21T13:47:20.0000000Z > RECETARIO_DIR=/x/_recetario no tiene indice.json\n"
+             "2026-12-21T13:47:23.0000000Z ##[error]Process completed with exit code 1.\n")
+td = v.trozo_del_error(DOS_PASOS)
+comprobar("dos pasos: manda el primer error, no el Gradle de después", td[-1] == "##[error]Falta el secreto RECETARIO_TOKEN")
+comprobar("dos pasos: no trae la consecuencia", not any("indice.json" in l for l in td))
 comprobar("«```» no rompe el bloque", v.trozo_del_error("##[error]mal ```x```") == ["##[error]mal ´´´x´´´"])
 comprobar("líneas larguísimas se cortan", len(v.trozo_del_error("x" * 500)[0]) == 161)
 comprobar("registro vacío no rompe", v.trozo_del_error("") == [] and v.trozo_del_error(None) == [])
