@@ -21,7 +21,7 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB = os.path.join(RAIZ, "herramientas", "web")
-URL = "https://nxplosion-lab.github.io/"
+URL = "https://nxplosionlabs.com/"
 
 # código de textos, carpeta, región, bandera (archivo en assets/banderas o None), lang de HTML, hreflang
 IDIOMAS = [
