@@ -19,6 +19,10 @@ Lo que hace:
   - En las apps de Play, comprueba el targetSdk contra el que exige Google.
   - Avisa de workflows que compilan con cada push en un repo privado o que no tienen tope de tiempo.
   - Avisa antes de que caduque el token.
+  - Compara los repos de la cuenta con la lista de repos conocidos (nuevos o desaparecidos).
+  - En las apps Android, cuenta los idiomas de res/ (tienen que ser 22).
+  - Marca las propuestas de Dependabot que suben de versión mayor (no se fusionan tal cual).
+  - Avisa de workflows de repos privados que suben paquetes sin retention-days.
 
 IMPORTANTE: el registro de las ejecuciones de este repo es PÚBLICO. Por eso aquí no se imprime
 nada de los repos privados (ni nombres, ni números, ni errores con su URL). Todo va al issue.
@@ -37,6 +41,30 @@ TOPE_MIN_MES = 2000          # minutos gratis al mes en los repos privados
 TOPE_PAQUETES_MB = 500       # 0,5 GB de paquetes de Actions para toda la cuenta
 DIAS_SEMANA = 7
 TOPE_ISSUE = 60000           # GitHub corta el cuerpo de un issue en 65.536 caracteres
+IDIOMAS = 22                 # castellano de base + 21 traducciones (skill idiomas-nxplosion)
+# Repos que se conocen (24-12-2026), como huella: este repo es público y los nombres de los
+# privados no se escriben aquí. Huella = primeros 12 hex del SHA-256 del nombre en minúsculas:
+#   python3 -c "import hashlib;print(hashlib.sha256('nombre-del-repo'.encode()).hexdigest()[:12])"
+# Un repo nuevo sale con su nombre en el informe (que es privado); uno que desaparece, con su huella.
+REPOS_CONOCIDOS = {
+    "e160523c755c",
+    "ce3ebf0e11e3",
+    "d376a2a1f5a3",
+    "b50f6cbfbc53",
+    "d4e5dfb407cc",
+    "9e98103be57c",
+    "962c819d744d",
+    "7cbec09c975d",
+    "a4dc58f362b7",
+    "4a2472366793",
+    "6c1731a25968",
+    "d0fbda04e58c",
+    "3e93f9e21ce7",
+    "bc3ca38ec5bc",
+    "5ac9d256afdf",
+    "0625878f350e",
+    "3d6a5cda009f",
+}
 
 
 class ErrorApi(Exception):
@@ -193,6 +221,34 @@ def target_sdk(gradle):
     return int(m.group(1)) if m else None
 
 
+_IDIOMA = re.compile(r"^values-(?:b\+[a-z]{2,3}(?:\+[A-Za-z0-9]+)*|[a-z]{2,3}(?:-r[A-Z]{2})?)$")
+
+
+def idiomas_de_res(carpetas):
+    """Idiomas de una carpeta res/: «values» de base más cada values-<idioma> (no night, v31, sw600dp…)."""
+    base = 1 if "values" in carpetas else 0
+    return base + sum(1 for c in carpetas if _IDIOMA.match(c))
+
+
+def huella_repo(nombre):
+    return hashlib.sha256(nombre.lower().encode()).hexdigest()[:12]
+
+
+def repos_fuera_de_lista(nombres, conocidos=None):
+    """(nuevos por nombre, huellas desaparecidas) frente a REPOS_CONOCIDOS, sin distinguir mayúsculas."""
+    conocidos = REPOS_CONOCIDOS if conocidos is None else conocidos
+    vistos = {huella_repo(n): n for n in nombres}
+    nuevos = sorted(vistos[n] for n in vistos if n not in conocidos)
+    faltan = sorted(n for n in conocidos if n not in vistos)
+    return nuevos, faltan
+
+
+def salto_mayor(titulo):
+    """True si una propuesta «Bump x from 1.2.3 to 2.0.0» cambia el primer número de la versión."""
+    m = re.search(r"from v?(\d+)[^ ]* to v?(\d+)", titulo or "")
+    return bool(m) and m.group(1) != m.group(2)
+
+
 def revisar_workflow(texto, privado):
     """Avisos de un workflow: compila con cada push (en privado) o compila sin tope de tiempo."""
     avisos = []
@@ -205,6 +261,8 @@ def revisar_workflow(texto, privado):
         avisos.append("compila con cada push")
     if compila and "timeout-minutes" not in (texto or ""):
         avisos.append("compila sin tope de tiempo (timeout-minutes)")
+    if privado and "upload-artifact" in (texto or "") and "retention-days" not in (texto or ""):
+        avisos.append("sube paquetes sin retention-days")
     return avisos
 
 
@@ -304,7 +362,8 @@ def seccion_de_fallos(detalles, max_lineas=30):
 def seccion_de_propuestas(propuestas):
     l = []
     for p in sorted(propuestas, key=lambda p: (p["repo"].lower(), p["numero"])):
-        l.append(f"- **{p['repo']}** #{p['numero']} · {p['titulo']} · hace {p['dias']} días")
+        marca = " · ⚠ salto de versión mayor: no fusionar tal cual" if p.get("mayor") else ""
+        l.append(f"- **{p['repo']}** #{p['numero']} · {p['titulo']} · hace {p['dias']} días{marca}")
     return l + [""]
 
 
@@ -376,7 +435,7 @@ def repasar(gh, dueno, ahora, sdk_play):
             fila["dependabot"] = len(de_dependabot)
             for p in de_dependabot:
                 propuestas.append({"repo": r["name"], "numero": p["number"], "titulo": p["title"],
-                                   "dias": dias_desde(p["created_at"], ahora)})
+                                   "dias": dias_desde(p["created_at"], ahora), "mayor": salto_mayor(p["title"])})
             if fila["dependabot"]:
                 avisos.append(f"**{r['name']}**: {fila['dependabot']} propuesta(s) de Dependabot sin revisar")
 
@@ -401,6 +460,18 @@ def repasar(gh, dueno, ahora, sdk_play):
                 elif sdk < sdk_play:
                     alertas.append(f"**{r['name']}**: targetSdk {sdk}, Google Play exige {sdk_play}")
 
+            # Apps Android: los 22 idiomas
+            if "app" in nombres:
+                try:
+                    res_dir = gh.get(f"/repos/{nombre}/contents/app/src/main/res")
+                except ErrorApi:
+                    res_dir = []
+                if isinstance(res_dir, list) and res_dir:
+                    n = idiomas_de_res({f["name"] for f in res_dir if f.get("type") == "dir"})
+                    fila["idiomas"] = n
+                    if n < IDIOMAS:
+                        avisos.append(f"**{r['name']}**: {n} idiomas en res/, faltan {IDIOMAS - n} para los {IDIOMAS}")
+
             # Workflows
             try:
                 wfs = gh.get(f"/repos/{nombre}/contents/.github/workflows")
@@ -413,6 +484,12 @@ def repasar(gh, dueno, ahora, sdk_play):
         except ErrorApi as e:
             avisos.append(f"**{r['name']}**: no se pudo revisar del todo ({e})")
         filas.append(fila)
+
+    nuevos, faltan = repos_fuera_de_lista([r["name"] for r in repos])
+    for n in nuevos:
+        avisos.append(f"**{n}**: repo nuevo que no está en la lista del vigilante (REPOS_CONOCIDOS)")
+    for n in faltan:
+        avisos.append(f"Un repo conocido ya no aparece (huella `{n}`): ¿borrado, archivado o renombrado?")
 
     return {
         "filas": filas, "alertas": alertas, "avisos": avisos,
@@ -446,11 +523,11 @@ def componer(res, ahora, caduca):
         l += ["## 🟢 Todo en orden", ""]
     if avisos:
         l += ["## 🟡 Avisos", *[f"- {a}" for a in avisos], ""]
-    l += ["## Repos", "", "| Repo | Versión | Min. este mes | Paquetes | Dependabot | targetSdk |", "|---|---|---|---|---|---|"]
+    l += ["## Repos", "", "| Repo | Versión | Min. este mes | Paquetes | Dependabot | targetSdk | Idiomas |", "|---|---|---|---|---|---|---|"]
     for f in res["filas"]:
         priv = "" if f["privado"] else " (público)"
         l.append(f"| {f['repo']}{priv} | {f.get('version') or ''} | {f.get('minutos', '') if f['privado'] else '—'} | "
-                 f"{coma(f.get('mb', 0))} MB | {f.get('dependabot', '')} | {f.get('sdk') or ''} |")
+                 f"{coma(f.get('mb', 0))} MB | {f.get('dependabot', '')} | {f.get('sdk') or ''} | {f.get('idiomas') or ''} |")
     l += ["", f"- Minutos de Actions este mes (repos privados, estimación por trabajos): **{res['total_min']} de {TOPE_MIN_MES}**",
           f"- Paquetes de Actions guardados: **{coma(res['total_mb'])} MB de {TOPE_PAQUETES_MB} MB**",
           f"- Limpieza de hoy: {res['borrados_n']} paquetes borrados ({coma(res['borrados_mb'])} MB)"]
