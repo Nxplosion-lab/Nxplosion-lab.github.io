@@ -20,7 +20,7 @@ Lo que hace:
   - Avisa de workflows que compilan con cada push en un repo privado o que no tienen tope de tiempo.
   - Avisa antes de que caduque el token.
   - Compara los repos de la cuenta con la lista de repos conocidos (nuevos o desaparecidos).
-  - En las apps Android, cuenta los idiomas de res/ (tienen que ser 22).
+  - En las apps que van a Play, cuenta los idiomas de res/ (tienen que ser 22).
   - Marca las propuestas de Dependabot que suben de versión mayor (no se fusionan tal cual).
   - Avisa de workflows de repos privados que suben paquetes sin retention-days.
 
@@ -42,6 +42,10 @@ TOPE_PAQUETES_MB = 500       # 0,5 GB de paquetes de Actions para toda la cuenta
 DIAS_SEMANA = 7
 TOPE_ISSUE = 60000           # GitHub corta el cuerpo de un issue en 65.536 caracteres
 IDIOMAS = 22                 # castellano de base + 21 traducciones (skill idiomas-nxplosion)
+# Los idiomas solo se exigen a las apps que van a Play (tienen carpeta play/): las que aún están
+# empezando no avisan hasta entonces (Juan, 24-12-2026). Y nunca a las herramientas de trabajo
+# de Juan, que no se publican (huellas, como REPOS_CONOCIDOS):
+SIN_IDIOMAS = {"d0fbda04e58c", "a4dc58f362b7"}
 # Repos que se conocen (24-12-2026), como huella: este repo es público y los nombres de los
 # privados no se escriben aquí. Huella = primeros 12 hex del SHA-256 del nombre en minúsculas:
 #   python3 -c "import hashlib;print(hashlib.sha256('nombre-del-repo'.encode()).hexdigest()[:12])"
@@ -461,7 +465,7 @@ def repasar(gh, dueno, ahora, sdk_play):
                     alertas.append(f"**{r['name']}**: targetSdk {sdk}, Google Play exige {sdk_play}")
 
             # Apps Android: los 22 idiomas
-            if "app" in nombres:
+            if "app" in nombres and "play" in nombres and huella_repo(r["name"]) not in SIN_IDIOMAS:
                 try:
                     res_dir = gh.get(f"/repos/{nombre}/contents/app/src/main/res")
                 except ErrorApi:

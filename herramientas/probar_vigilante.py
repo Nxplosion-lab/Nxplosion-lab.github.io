@@ -233,6 +233,7 @@ nuevos, faltan = v.repos_fuera_de_lista(["Platinum-Hunter", "Vigorium"], {H("pla
 comprobar("repo nuevo detectado", nuevos == ["Vigorium"])
 comprobar("repo desaparecido detectado por huella", faltan == [H("tickline")])
 comprobar("mayúsculas no cuentan", v.repos_fuera_de_lista(["Nxplosion-lab.github.io"], {H("nxplosion-lab.github.io")}) == ([], []))
+comprobar("las dos herramientas de trabajo no piden idiomas", len(v.SIN_IDIOMAS) == 2 and v.huella_repo("Sabueso") in v.SIN_IDIOMAS)
 comprobar("la lista de conocidos tiene 17 huellas de 12 hex", len(v.REPOS_CONOCIDOS) == 17 and all(len(x) == 12 for x in v.REPOS_CONOCIDOS))
 comprobar("Dependabot 8.7.0 → 9.0.0 es salto mayor", v.salto_mayor("Bump com.android.application from 8.7.0 to 9.0.0"))
 comprobar("Dependabot 2.1.0 → 2.2.0 no es mayor", not v.salto_mayor("Bump org.jetbrains.kotlin.android from 2.1.0 to 2.2.0"))

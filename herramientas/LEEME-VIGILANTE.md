@@ -16,7 +16,7 @@ GitHub Actions no gasta minutos.
 | Mira el `targetSdk` de las apps de Play contra lo que exige Google | |
 | Avisa de compilaciones con cada push y sin `timeout-minutes` | |
 | Avisa 30 días antes de que caduque su token | |
-| Cuenta los idiomas de `res/` en las apps Android (tienen que ser 22) | |
+| Cuenta los idiomas de `res/` en las apps que van a Play (con carpeta `play/`; tienen que ser 22) | No los pide a las apps que aún empiezan ni a las herramientas de trabajo de Juan (`SIN_IDIOMAS`) |
 | Marca las propuestas de Dependabot que suben de versión mayor | No las fusiona |
 | Avisa de workflows de repos privados que suben paquetes sin `retention-days` | |
 | Compara los repos de la cuenta con `REPOS_CONOCIDOS` (repo nuevo, por nombre; repo que desaparece, por huella) | No escribe nombres de repos privados en este repo: la lista va como huella SHA-256 |
