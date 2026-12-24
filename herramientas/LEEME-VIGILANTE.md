@@ -16,6 +16,12 @@ GitHub Actions no gasta minutos.
 | Mira el `targetSdk` de las apps de Play contra lo que exige Google | |
 | Avisa de compilaciones con cada push y sin `timeout-minutes` | |
 | Avisa 30 días antes de que caduque su token | |
+| Cuenta los idiomas de `res/` en las apps Android (tienen que ser 22) | |
+| Marca las propuestas de Dependabot que suben de versión mayor | No las fusiona |
+| Avisa de workflows de repos privados que suben paquetes sin `retention-days` | |
+| Compara los repos de la cuenta con `REPOS_CONOCIDOS` (repo nuevo, por nombre; repo que desaparece, por huella) | No escribe nombres de repos privados en este repo: la lista va como huella SHA-256 |
+
+**Repo nuevo:** cuando salga «repo nuevo que no está en la lista», se añade su huella a `REPOS_CONOCIDOS` en `vigilante.py` (el comando está encima de la lista) y se sube la cuenta de la prueba en `probar_vigilante.py`.
 
 En el issue, 🔴 es lo que hay que mirar, 🟡 avisos y 🟢 todo en orden. Cuando sale una alerta 🔴
 nueva, la ejecución termina en rojo a propósito: así GitHub te manda el aviso por correo y al móvil.

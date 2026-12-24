@@ -220,6 +220,30 @@ comprobar("informe enorme: cabe en el issue", len(c4) <= v.TOPE_ISSUE)
 comprobar("informe enorme: el resumen sigue entero", "## Repos" in c4 and "Minutos de Actions este mes" in c4)
 comprobar("informe enorme: los bloques quedan cerrados", c4.count("```text") * 2 == c4.count("```"))
 
+# --- Añadido el 24-12-2026: idiomas, lista de repos, Dependabot mayor, retention-days ---
+PH_RES = {"values", "values-ar", "values-b+es+419", "values-b+zh+Hans", "values-b+zh+Hant", "values-de", "values-es",
+          "values-fr", "values-hi", "values-in", "values-it", "values-ja", "values-ko", "values-nl", "values-pl",
+          "values-pt-rBR", "values-pt-rPT", "values-ru", "values-th", "values-tr", "values-uk", "values-vi",
+          "values-night", "values-v31", "values-sw600dp", "drawable", "mipmap-xxxhdpi"}
+comprobar("PH tiene los 22 idiomas", v.idiomas_de_res(PH_RES) == 22)
+comprobar("night, v31 y sw600dp no son idiomas", v.idiomas_de_res({"values", "values-night", "values-v31", "values-sw600dp"}) == 1)
+comprobar("sin values de base cuenta solo los idiomas", v.idiomas_de_res({"values-de", "values-fr"}) == 2)
+H = v.huella_repo
+nuevos, faltan = v.repos_fuera_de_lista(["Platinum-Hunter", "Vigorium"], {H("platinum-hunter"), H("tickline")})
+comprobar("repo nuevo detectado", nuevos == ["Vigorium"])
+comprobar("repo desaparecido detectado por huella", faltan == [H("tickline")])
+comprobar("mayúsculas no cuentan", v.repos_fuera_de_lista(["Nxplosion-lab.github.io"], {H("nxplosion-lab.github.io")}) == ([], []))
+comprobar("la lista de conocidos tiene 17 huellas de 12 hex", len(v.REPOS_CONOCIDOS) == 17 and all(len(x) == 12 for x in v.REPOS_CONOCIDOS))
+comprobar("Dependabot 8.7.0 → 9.0.0 es salto mayor", v.salto_mayor("Bump com.android.application from 8.7.0 to 9.0.0"))
+comprobar("Dependabot 2.1.0 → 2.2.0 no es mayor", not v.salto_mayor("Bump org.jetbrains.kotlin.android from 2.1.0 to 2.2.0"))
+comprobar("título sin versiones no es mayor", not v.salto_mayor("Actualizar dependencias"))
+SUBE = "on:\n  workflow_dispatch:\njobs:\n  a:\n    timeout-minutes: 5\n    steps:\n      - uses: actions/upload-artifact@v4\n"
+comprobar("privado que sube paquetes sin retention-days avisa", "sube paquetes sin retention-days" in v.revisar_workflow(SUBE, True))
+comprobar("con retention-days no avisa", v.revisar_workflow(SUBE + "        with:\n          retention-days: 3\n", True) == [])
+comprobar("en público no avisa de retention-days", v.revisar_workflow(SUBE, False) == [])
+c5, _ = v.componer(dict(res3, propuestas=[{"repo": "PH", "numero": 7, "titulo": "Bump x from 1.0 to 2.0", "dias": 3, "mayor": True}]), AHORA, None)
+comprobar("informe: marca el salto mayor", "salto de versión mayor" in c5)
+
 total = ok + len(fallos)
 print(f"Pruebas del vigilante: {ok} de {total} pasan.")
 for f in fallos:
