@@ -1,0 +1,42 @@
+name: Web en línea
+
+# Cada día comprueba que https://nxplosionlabs.com responde, que su certificado no está a punto de caducar,
+# que los DNS siguen apuntando a GitHub Pages y que la dirección vieja (github.io) redirige al dominio.
+# Si algo falla, el workflow sale en rojo y GitHub manda el correo; Ritz lo pone en el resumen de la mañana.
+
+on:
+  schedule:
+    - cron: "41 5 * * *"   # cada día, 06:41 en Madrid (07:41 en verano)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: Dominio, HTTPS, certificado y DNS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: La web responde por HTTPS
+        run: |
+          for u in https://nxplosionlabs.com/ https://nxplosionlabs.com/privacy.html https://nxplosionlabs.com/en/; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u"); echo "$u -> $c"
+            test "$c" = "200" || { echo "::error::$u responde $c"; exit 1; }
+          done
+      - name: HTTP y github.io redirigen a https://nxplosionlabs.com
+        run: |
+          for u in http://nxplosionlabs.com/ https://nxplosion-lab.github.io/privacy.html http://www.nxplosionlabs.com/; do
+            f=$(curl -s -L -o /dev/null -w '%{url_effective}' --max-time 20 "$u"); echo "$u -> $f"
+            case "$f" in https://nxplosionlabs.com/*) ;; *) echo "::error::$u acaba en $f"; exit 1;; esac
+          done
+      - name: El certificado dura más de 14 días
+        run: |
+          fin=$(echo | openssl s_client -servername nxplosionlabs.com -connect nxplosionlabs.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          dias=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 )); echo "Caduca: $fin ($dias días)"
+          test "$dias" -gt 14 || { echo "::error::El certificado caduca en $dias días"; exit 1; }
+      - name: Los DNS apuntan a GitHub Pages
+        run: |
+          a=$(dig +short A nxplosionlabs.com | sort | tr '\n' ' '); echo "A: $a"
+          test "$a" = "185.199.108.153 185.199.109.153 185.199.110.153 185.199.111.153 " || { echo "::error::Registros A distintos de los de GitHub Pages: $a"; exit 1; }
+          dig +short MX nxplosionlabs.com | grep -q 'mx.cloudflare.net' || { echo "::error::Falta el MX de Cloudflare: el correo hola@/soporte@ no llegaría"; exit 1; }

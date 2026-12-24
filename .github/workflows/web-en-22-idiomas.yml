@@ -12,6 +12,9 @@ on:
       - "*/privacy.html"
       - "*/moodcell-privacy.html"
       - "moodcell/**"
+      - "CNAME"
+      - "sitemap.xml"
+      - "robots.txt"
       - ".github/workflows/web-en-22-idiomas.yml"
   pull_request:
   workflow_dispatch:
@@ -29,3 +32,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 herramientas/generar_web.py --check
+      - name: Dominio propio (nxplosionlabs.com) en CNAME y en todas las páginas
+        run: |
+          # Si alguien regenera la web con un generar_web.py viejo, vuelven las direcciones de github.io.
+          test "$(tr -d '[:space:]' < CNAME)" = "nxplosionlabs.com" || { echo "::error::CNAME no es nxplosionlabs.com"; exit 1; }
+          if grep -rIl --include='*.html' --include='sitemap.xml' --include='robots.txt' 'nxplosion-lab.github.io' . ; then
+            echo "::error::Quedan enlaces a nxplosion-lab.github.io (tienen que ser https://nxplosionlabs.com/)"; exit 1
+          fi
