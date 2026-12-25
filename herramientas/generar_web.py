@@ -55,6 +55,8 @@ PAGINAS = {
     "inicio": ("inicio.html", "index.html", ""),
     "privacidad": ("privacidad.html", "privacy.html", "privacy.html"),
     "normas": ("normas.html", "normas.html", "normas.html"),
+    # Web propia de Platinum Hunter, enlazada desde la portada
+    "platinum_hunter": ("platinum_hunter.html", "platinum-hunter.html", "platinum-hunter.html"),
     # Moodcell: su propia política (la app enlaza nxplosion-lab.github.io/moodcell/privacidad, que lleva aquí)
     "privacidad_moodcell": ("privacidad_moodcell.html", "moodcell-privacy.html", "moodcell-privacy.html"),
 }
@@ -154,6 +156,7 @@ def pagina(plantilla, code, carpeta, flag, html_lang, todos, tipo):
         "home": "./",
         "privacy": "privacy.html",
         "rules": "normas.html",
+        "cap": "es" if code in ("es", "es-419") else "en",  # capturas de la app: solo hay en español e inglés
         "canonical": URL + ruta,
         "alternates": alternates,
         "picker": picker,
