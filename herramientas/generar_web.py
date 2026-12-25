@@ -49,7 +49,7 @@ IDIOMAS = [
     ("ar", "ar", "asia", "ar", "ar", "ar"),
 ]
 RTL = {"ar"}
-CAMPOS_HTML = {"hero_title", "privacy_html", "rules_html", "mc_privacy_html"}  # llevan etiquetas: no se escapan
+CAMPOS_HTML = {"hero_title", "privacy_html", "rules_html", "mc_privacy_html", "s_lead2"}  # llevan etiquetas: no se escapan
 # tipo de página: plantilla y archivo de salida ("" en la ruta pública de la portada)
 PAGINAS = {
     "inicio": ("inicio.html", "index.html", ""),
