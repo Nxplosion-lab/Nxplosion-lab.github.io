@@ -11,6 +11,8 @@ on:
       - "*/index.html"
       - "*/privacy.html"
       - "*/moodcell-privacy.html"
+      - "*/platinum-hunter.html"
+      - "*/saborium.html"
       - "moodcell/**"
       - "CNAME"
       - "sitemap.xml"

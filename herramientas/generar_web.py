@@ -57,6 +57,8 @@ PAGINAS = {
     "normas": ("normas.html", "normas.html", "normas.html"),
     # Web propia de Platinum Hunter, enlazada desde la portada
     "platinum_hunter": ("platinum_hunter.html", "platinum-hunter.html", "platinum-hunter.html"),
+    # Web propia de Saborium, enlazada desde la portada
+    "saborium": ("saborium.html", "saborium.html", "saborium.html"),
     # Moodcell: su propia política (la app enlaza nxplosion-lab.github.io/moodcell/privacidad, que lleva aquí)
     "privacidad_moodcell": ("privacidad_moodcell.html", "moodcell-privacy.html", "moodcell-privacy.html"),
 }
