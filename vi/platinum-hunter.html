@@ -68,7 +68,9 @@ dialog.langs::backdrop{background:rgba(0,0,0,.6)}
 .sec{max-width:1120px;margin:0 auto;padding:40px 20px 0}.sec h2{margin:0 0 16px}.sec .lbl{margin-top:0}
 .txt{font-size:clamp(1.05rem,1rem + .3vw,1.2rem);color:#9aa0a6;max-width:760px}
 .feats{display:grid;gap:22px}@media(min-width:900px){.feats{grid-template-columns:repeat(3,1fr)}}
-.feat{border:1px solid #23262f;border-radius:16px;padding:18px;background:#0d0f13}.feat b{display:block;font:800 17px Sora,sans-serif;margin:0 0 6px;color:#fc5f15}.feat span{color:#b8bcc6}
+.feat{border:1px solid #23262f;border-radius:16px;padding:18px;background:#0d0f13}.feat img{width:100%;height:auto;aspect-ratio:540/700;object-fit:cover;border-radius:12px;border:1px solid #1b1d24;margin-bottom:14px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.gal img{height:420px;width:auto;border-radius:14px;scroll-snap-align:start;border:1px solid #1b1d24}
+@media(min-width:900px){.gal{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.gal img{height:auto;width:100%}}.feat b{display:block;font:800 17px Sora,sans-serif;margin:0 0 6px;color:#fc5f15}.feat span{color:#b8bcc6}
 details{border-top:1px solid #23262f;padding:12px 0}summary{font:700 16px Sora,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 22px DM,sans-serif;color:#8b909b}details[open] summary:after{content:"\2013"}details p{color:#b8bcc6;margin:8px 0 0}
 .final{display:grid;gap:24px;align-items:center}@media(min-width:900px){.final{grid-template-columns:320px 1fr}}
 @font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(../assets/cinzel_black.ttf)}
