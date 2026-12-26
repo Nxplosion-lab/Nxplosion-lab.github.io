@@ -75,10 +75,11 @@ dialog.langs::backdrop{background:rgba(0,0,0,.6)}
 <p>{{footer_copy}}</p></div></footer>
 {{dialog}}{{script}}
 <script>(function(){
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&a.host===location.host&&/(\/|\/index\.html)$/.test(a.pathname))try{sessionStorage.setItem('nx-salta','1')}catch(x){}},true);
 var b=document.getElementById('bar'),v=document.getElementById('led'),c=document.getElementById('copiar');
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,i=document.getElementById('intro'),iv=document.getElementById('introv'),visto=0;
-try{visto=sessionStorage.getItem('nx-intro')}catch(e){}
-function entra(){if(i.classList.contains('fuera'))return;i.classList.add('fuera');document.documentElement.classList.remove('conintro');try{sessionStorage.setItem('nx-intro','1')}catch(e){}setTimeout(function(){i.hidden=true;iv.pause()},700);if(!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+try{visto=sessionStorage.getItem('nx-salta');sessionStorage.removeItem('nx-salta')}catch(e){}
+function entra(){if(i.classList.contains('fuera'))return;i.classList.add('fuera');document.documentElement.classList.remove('conintro');setTimeout(function(){i.hidden=true;iv.pause()},700);if(!rm){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 if(rm||visto){if(rm){v.removeAttribute('src');v.load()}else{v.autoplay=true;var q=v.play();if(q&&q.catch)q.catch(function(){})}}
 else{i.hidden=false;document.documentElement.classList.add('conintro');iv.src='{{base}}assets/desierto-nxplosion.mp4';iv.addEventListener('ended',function(){setTimeout(entra,900)});iv.addEventListener('error',entra);document.getElementById('saltar').addEventListener('click',entra);var sb=document.getElementById('sonido');function mudo(){iv.muted=true;sb.hidden=false;var m=iv.play();if(m&&m.catch)m.catch(entra)}function suena(){iv.muted=false;sb.hidden=true}sb.addEventListener('click',suena);iv.addEventListener('click',suena);iv.muted=false;var r=iv.play();if(r&&r.catch)r.catch(mudo);setTimeout(entra,16000)}
 v.addEventListener('ended',function(){if(v.loop)return;v.loop=true;v.src='{{base}}assets/neon-parpadeo.mp4';var z=v.play();if(z&&z.catch)z.catch(function(){})});

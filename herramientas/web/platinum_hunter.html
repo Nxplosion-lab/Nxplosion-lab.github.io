@@ -93,6 +93,7 @@ html[lang=vi] .feat b,html[lang=vi] summary{font-family:system-ui,sans-serif}
 <p>{{footer_copy}}</p></div></footer>
 {{dialog}}{{script}}
 <script>(function(){
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&a.host===location.host&&/(\/|\/index\.html)$/.test(a.pathname))try{sessionStorage.setItem('nx-salta','1')}catch(x){}},true);
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,m=document.querySelector('.media'),v=m.querySelector('video'),s=m.querySelector('.snd'),p=m.querySelector('.pausa');
 function bucle(){v.src=v.dataset.src;v.muted=true;v.loop=true;m.classList.remove('full');s.hidden=false;var q=v.play();if(q&&q.catch)q.catch(function(){})}
 if(!rm)bucle();
