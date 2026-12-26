@@ -183,6 +183,12 @@ def generar():
     for tipo, (archivo, _, _) in PAGINAS.items():
         with open(os.path.join(WEB, archivo), encoding="utf-8") as f:
             plantillas[tipo] = f.read()
+        # Hueco de las capturas de Platinum Hunter: lo que va entre <!--capturas--> y <!--/capturas-->
+        # solo sale si existe assets/ph/capturas/ con las capturas reales de la app (nunca maquetas).
+        if not os.path.isdir(os.path.join(RAIZ, "assets", "ph", "capturas")):
+            plantillas[tipo] = re.sub(r"<!--capturas-->.*?<!--/capturas-->\n?", "", plantillas[tipo], flags=re.S)
+        else:
+            plantillas[tipo] = plantillas[tipo].replace("<!--capturas-->", "").replace("<!--/capturas-->", "")
     archivos = {}
     if not fallos:
         for code, carpeta, _, flag, html_lang, _ in IDIOMAS:
