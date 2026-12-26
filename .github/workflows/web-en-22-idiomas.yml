@@ -15,6 +15,8 @@ on:
       - "CNAME"
       - "sitemap.xml"
       - "robots.txt"
+      - ".well-known/**"
+      - "trabajo/**"
       - ".github/workflows/web-en-22-idiomas.yml"
   pull_request:
   workflow_dispatch:
@@ -39,3 +41,7 @@ jobs:
           if grep -rIl --include='*.html' --include='sitemap.xml' --include='robots.txt' 'nxplosion-lab.github.io' . ; then
             echo "::error::Quedan enlaces a nxplosion-lab.github.io (tienen que ser https://nxplosionlabs.com/)"; exit 1
           fi
+      - name: Sin carpeta trabajo/ en la web pública
+        run: |
+          # Todo lo que hay en este repo lo sirve GitHub Pages: los informes y guiones internos no van aquí.
+          if [ -e trabajo ]; then echo "::error::La carpeta trabajo/ no va en el repo público de la web"; exit 1; fi
