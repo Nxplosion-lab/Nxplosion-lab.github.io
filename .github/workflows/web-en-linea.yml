@@ -35,6 +35,14 @@ jobs:
           fin=$(echo | openssl s_client -servername nxplosionlabs.com -connect nxplosionlabs.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
           dias=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 )); echo "Caduca: $fin ($dias días)"
           test "$dias" -gt 14 || { echo "::error::El certificado caduca en $dias días"; exit 1; }
+      - name: security.txt se sirve y no caduca en menos de 30 días
+        run: |
+          # Un security.txt caducado no vale (RFC 9116): avisa con tiempo para renovar «Expires» en generar_web.py.
+          t=$(curl -sf --max-time 20 https://nxplosionlabs.com/.well-known/security.txt) || { echo "::error::security.txt no responde"; exit 1; }
+          fin=$(echo "$t" | sed -n 's/^Expires: //p' | tr -d '\r')
+          test -n "$fin" || { echo "::error::security.txt no lleva Expires"; exit 1; }
+          dias=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 )); echo "Caduca: $fin ($dias días)"
+          test "$dias" -gt 30 || { echo "::error::security.txt caduca en $dias días"; exit 1; }
       - name: Los DNS apuntan a GitHub Pages
         run: |
           a=$(dig +short A nxplosionlabs.com | sort | tr '\n' ' '); echo "A: $a"

@@ -211,6 +211,14 @@ def generar():
             + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
         )
         archivos[os.path.join(RAIZ, "robots.txt")] = f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n"
+        # Dónde avisar de un fallo de seguridad (RFC 9116). «Expires» se renueva aquí, a mano, antes de
+        # esa fecha: web-en-linea.yml falla cada día cuando le quedan menos de 30 días.
+        archivos[os.path.join(RAIZ, ".well-known", "security.txt")] = (
+            "Contact: mailto:seguridad@nxplosionlabs.com\n"
+            "Expires: 2027-12-01T00:00:00.000Z\n"
+            "Preferred-Languages: es, en\n"
+            f"Canonical: {URL}.well-known/security.txt\n"
+        )
     return fallos, archivos
 
 
