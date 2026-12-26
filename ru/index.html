@@ -49,7 +49,7 @@ html[lang=vi] body,html[lang=vi] h1,html[lang=vi] h2,html[lang=vi] .card h3{font
 .lang:hover{border-color:#fe4f01}.lang img{width:22px;height:auto;border-radius:3px}.lang .cv{opacity:.6;font-size:11px}
 .zh{display:inline-flex;width:22px;height:16px;border-radius:3px;background:#2a2d36;align-items:center;justify-content:center;font:700 10px sans-serif;color:#fff}
 dialog.langs{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none;width:100%;height:100%}
-html:has(dialog[open]){overflow:hidden}dialog.langs::backdrop{background:rgba(0,0,0,.6)}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}dialog.langs::backdrop{background:rgba(0,0,0,.6)}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#111318;border-top:1px solid #262933;border-radius:24px 24px 0 0;padding:10px 18px 24px}
 .grab{width:40px;height:4px;border-radius:2px;background:#3a3d47;margin:0 auto 14px}
 .sheet h3{font:800 20px Sora,sans-serif;margin-bottom:4px}
@@ -58,7 +58,7 @@ html:has(dialog[open]){overflow:hidden}dialog.langs::backdrop{background:rgba(0,
 .it{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:14px;border:1px solid transparent;font:600 11.5px DM,sans-serif;color:#d8dae0;text-align:center;line-height:1.15}
 .it:hover{background:#1a1d24}.it img{width:32px;height:auto;border-radius:4px}.it .zh{width:32px;height:23px;font-size:13px}
 .it.on{background:rgba(254,79,1,.14);border-color:#fe4f01}
-@media(min-width:701px){.sheet{left:50%;right:auto;bottom:auto;top:80px;transform:translateX(-50%);width:560px;border:1px solid #262933;border-radius:24px}.grab{display:none}.grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:701px){.sheet{max-height:min(88vh,calc(100vh - 96px));left:50%;right:auto;bottom:auto;top:80px;transform:translateX(-50%);width:560px;border:1px solid #262933;border-radius:24px}.grab{display:none}.grid{grid-template-columns:repeat(5,1fr)}}
 </style></head><body>
 <div class="intro" id="intro" hidden><video id="introv" muted playsinline preload="auto" aria-label="NXplosion Labs"></video><button type="button" id="sonido" class="son" hidden><span aria-hidden="true">🔊</span> Звук</button><button type="button" id="saltar">Пропустить</button></div>
 <header class="bar" id="bar"><a href="./"><img src="../assets/nxplosion-labs.png" alt="NXplosion Labs" width="120" height="32"></a><button class="lang" type="button" onclick="document.getElementById('langs').showModal()" aria-haspopup="dialog"><img src="../assets/banderas/ru.png" alt="" width="32" height="24">Русский<span class="cv">▼</span></button></header>
@@ -90,7 +90,7 @@ else{i.hidden=false;document.documentElement.classList.add('conintro');iv.src='.
 v.addEventListener('ended',function(){if(v.loop)return;v.loop=true;v.src='../assets/neon-parpadeo.mp4';var z=v.play();if(z&&z.catch)z.catch(function(){})});
 if('IntersectionObserver' in window){b.classList.add('nologo');new IntersectionObserver(function(e){b.classList.toggle('nologo',e[0].isIntersecting)},{threshold:.2}).observe(v)}
 /* El logo, en la portada, sube arriba sin recargar (y sin gastar el aviso de saltarse la intro) */
-b.querySelector('a').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();try{sessionStorage.removeItem('nx-salta')}catch(x){}scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+b.querySelector('a').addEventListener('click',function(e){try{sessionStorage.removeItem('nx-salta')}catch(x){}if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();scrollTo({top:0,behavior:rm?'auto':'smooth'})});
 c.addEventListener('click',function(){var ok=function(){c.textContent=c.dataset.ok};if(navigator.clipboard){navigator.clipboard.writeText('hola@nxplosionlabs.com').then(ok,function(){location.href='mailto:hola@nxplosionlabs.com'})}else{location.href='mailto:hola@nxplosionlabs.com'}});
 })();</script>
 </body></html>

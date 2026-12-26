@@ -43,8 +43,8 @@ DIAS_SEMANA = 7
 TOPE_ISSUE = 60000           # GitHub corta el cuerpo de un issue en 65.536 caracteres
 IDIOMAS = 22                 # castellano de base + 21 traducciones (skill idiomas-nxplosion)
 # Los idiomas solo se exigen a las apps que van a Play (tienen carpeta play/): las que aún están
-# empezando no avisan hasta entonces (Juan, 24-12-2026). Y nunca a las herramientas de trabajo
-# de Juan, que no se publican (huellas, como REPOS_CONOCIDOS):
+# empezando no avisan hasta entonces (24-12-2026). Y nunca a las herramientas de trabajo
+# del estudio, que no se publican (huellas, como REPOS_CONOCIDOS):
 SIN_IDIOMAS = {"d0fbda04e58c", "a4dc58f362b7"}
 # Repos que se conocen (24-12-2026), como huella: este repo es público y los nombres de los
 # privados no se escriben aquí. Huella = primeros 12 hex del SHA-256 del nombre en minúsculas:
