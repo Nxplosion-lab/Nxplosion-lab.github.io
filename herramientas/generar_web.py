@@ -61,6 +61,12 @@ PAGINAS = {
     "privacidad_moodcell": ("privacidad_moodcell.html", "moodcell-privacy.html", "moodcell-privacy.html"),
 }
 
+# Música de fondo por página: fichero de assets/, punto de vuelta y final del trozo que se repite (segundos del fichero).
+# El botón y el código, una sola vez, en musica.html. La portada lleva los suyos porque su música va atada a la intro.
+MUSICA = {
+    "platinum_hunter": ("apocalyptic-dawn.m4a", "16.5", "48.5"),
+}
+
 
 def textos(code):
     with open(os.path.join(WEB, "textos", f"{code}.json"), encoding="utf-8") as f:
@@ -183,6 +189,12 @@ def generar():
     for tipo, (archivo, _, _) in PAGINAS.items():
         with open(os.path.join(WEB, archivo), encoding="utf-8") as f:
             plantillas[tipo] = f.read()
+    with open(os.path.join(WEB, "musica.html"), encoding="utf-8") as f:
+        estilos, _, resto = f.read().partition("<!-- CORTE")
+    cuerpo = resto.partition("-->\n")[2]
+    for tipo, (fichero, vuelta, fin) in MUSICA.items():
+        suyo = cuerpo.replace("[[fichero]]", fichero).replace("[[vuelta]]", vuelta).replace("[[fin]]", fin)
+        plantillas[tipo] = plantillas[tipo].replace("[[musica_css]]", estilos.strip()).replace("[[musica]]\n", suyo)
     archivos = {}
     if not fallos:
         for code, carpeta, _, flag, html_lang, _ in IDIOMAS:

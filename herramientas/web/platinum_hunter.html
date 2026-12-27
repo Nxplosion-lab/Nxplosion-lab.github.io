@@ -79,6 +79,8 @@ details{border-top:1px solid #23262f;padding:12px 0}summary{font:700 16px Sora,s
 html[dir=rtl] .soon{direction:rtl;letter-spacing:0}html:lang(ja) .soon,html:lang(ko) .soon,html:lang(zh-Hans) .soon,html:lang(zh-Hant) .soon,html:lang(hi) .soon,html:lang(th) .soon,html:lang(vi) .soon{font-family:system-ui,sans-serif;font-weight:800;letter-spacing:.08em}
 .aviso{font-size:12.5px;line-height:1.5;color:#8b909b;border-top:1px solid #1b1d24;padding-top:12px;margin-top:20px}
 html[lang=vi] .feat b,html[lang=vi] summary{font-family:system-ui,sans-serif}
+[[musica_css]]
+.cred{margin-top:4px}.cred b{color:#e6e7ea;font-weight:600}
 </style></head><body>
 <header class="bar"><a href="{{home}}"><img src="{{base}}assets/nxplosion-labs.png" alt="NXplosion Labs" width="120" height="32"></a><a class="volver" href="{{home}}">{{ph_back}}</a>{{picker}}</header>
 <section class="phero"><div><div class="media"><video data-src="{{base}}assets/ph/ph-bucle.mp4" data-full="{{base}}assets/ph/ph-intro.mp4" poster="{{base}}assets/ph/ph-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><button class="snd" type="button"><span aria-hidden="true">🔊</span>{{s_sound}}</button><button class="pausa" type="button" aria-label="⏯">❚❚</button></div></div>
@@ -91,7 +93,8 @@ html[lang=vi] .feat b,html[lang=vi] summary{font-family:system-ui,sans-serif}
 <section class="sec"><div class="final"><div class="cs"><video src="{{base}}assets/ph/ph-coming-soon.mp4" poster="{{base}}assets/ph/ph-coming-soon.jpg" controls playsinline preload="none"></video><span class="soon" id="soon">{{s_soon}}</span></div><div><h2>{{ph_final}}</h2><p class="txt">{{ph_final2}}</p><p class="aviso">{{ph_unofficial}} {{footer_disclaimer}}</p></div></div></section>
 <footer><div class="wrap"><img src="{{base}}assets/nxplosion-labs.png" alt="NXplosion Labs" width="105" height="28">
 <div class="links"><a href="mailto:hola@nxplosionlabs.com">{{footer_contact}}</a><a href="{{privacy}}">Platinum Hunter · {{footer_privacy}}</a><a href="{{rules}}">{{footer_rules}}</a></div>
-<p>{{footer_copy}}</p></div></footer>
+<p>{{footer_copy}}</p><p class="cred">{{s_music_by}}</p></div></footer>
+[[musica]]
 {{dialog}}{{script}}
 <script>(function(){
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&a.host===location.host&&/(\/|\/index\.html)$/.test(a.pathname))try{sessionStorage.setItem('nx-salta','1')}catch(x){}},true);
