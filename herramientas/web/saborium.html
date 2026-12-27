@@ -65,6 +65,8 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}dialog.langs::bac
 .it:hover{background:#352d27}.it img{width:32px;height:auto;border-radius:4px}.it .zh{width:32px;height:23px;font-size:13px}
 .it.on{background:rgba(183,138,64,.14);border-color:#b78a40}
 @media(min-width:701px){.sheet{max-height:min(88vh,calc(100vh - 96px));left:50%;right:auto;bottom:auto;top:80px;transform:translateX(-50%);width:560px;border:1px solid #4a3f33;border-radius:24px}.grab{display:none}.grid{grid-template-columns:repeat(5,1fr)}}
+:root{--mus-fondo:#2a2420;--mus-on:#D6AE6B}
+[[musica_css]]
 </style></head><body>
 <header class="bar"><a href="{{home}}" aria-label="NXplosion Labs · {{ph_back}}"><img class="nx" src="{{base}}assets/saborium/nxplosion-labs-oro.webp" alt="NXplosion Labs" width="480" height="128"></a>{{picker}}</header>
 <main>
@@ -75,7 +77,8 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}dialog.langs::bac
 <div class="fin"><span class="pronto">{{play_soon}}</span></div>
 <div class="aviso"><p>{{sab_notice}}</p><p>{{sb_orient}}</p></div>
 </main>
-<footer><img src="{{base}}assets/saborium/nxplosion-labs-oro.webp" alt="NXplosion Labs" width="480" height="128"><p dir="ltr">{{footer_copy}}</p><p class="g">{{footer_google}}</p><a href="mailto:hola@nxplosionlabs.com">{{footer_contact}}</a></footer>
+<footer><img src="{{base}}assets/saborium/nxplosion-labs-oro.webp" alt="NXplosion Labs" width="480" height="128"><p dir="ltr">{{footer_copy}}</p><p class="g">{{footer_google}}</p><p class="g">{{s_music_by}}</p><a href="mailto:hola@nxplosionlabs.com">{{footer_contact}}</a></footer>
+[[musica]]
 {{dialog}}{{script}}
 <script>document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(a&&a.host===location.host&&/(\/|\/index\.html)$/.test(a.pathname))try{sessionStorage.setItem('nx-salta','1')}catch(x){}},true);</script>
 </body></html>

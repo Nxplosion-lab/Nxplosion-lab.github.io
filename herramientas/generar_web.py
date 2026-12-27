@@ -67,6 +67,7 @@ PAGINAS = {
 # El botón y el código, una sola vez, en musica.html. La portada lleva los suyos porque su música va atada a la intro.
 MUSICA = {
     "platinum_hunter": ("apocalyptic-dawn.m4a", "16.5", "48.5"),
+    "saborium": ("culinary-glow.m4a", "38.941417", "84.655729"),
 }
 
 
