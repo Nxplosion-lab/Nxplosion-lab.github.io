@@ -17,6 +17,7 @@ function musica(on){var t=++turno;toca=on;pinta();if(!on){if(ac){sube(0,.4);setT
 prepara().then(function(buf){if(t!==turno)return;if(!nodo){nodo=ac.createBufferSource();nodo.buffer=buf;nodo.loop=true;nodo.loopStart=VUELTA;nodo.loopEnd=FIN;nodo.connect(vol);nodo.start(0,.25)}
 sube(calla?0:1,1.2);arranca()}).catch(function(){if(t===turno)musica(false)})}
 mb.addEventListener('click',function(){musica(!toca)});
+window.nxMusica={pon:musica,prepara:prepara};/* La intro de la página la enciende al acabar */
 document.addEventListener('visibilitychange',function(){if(!ac)return;if(document.hidden)ac.suspend();else if(toca)arranca()});
 /* Si un vídeo de la página suena, la música se aparta y vuelve al acabar. */
 function mira(){var o=[].some.call(document.querySelectorAll('video'),function(v){return !v.paused&&!v.ended&&!v.muted&&v.volume>0});if(o===calla)return;calla=o;if(toca&&nodo)sube(o?0:1,o?.3:1.2)}
