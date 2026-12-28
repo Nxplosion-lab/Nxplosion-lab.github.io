@@ -103,11 +103,11 @@
   "sb_t2": "Ta journée",
   "sb_p2": "L’énergie et les macros du jour, repas par repas. Inclus dans Premium.",
   "sb_t3": "Des recettes sur mesure",
-  "sb_p3": "Ajuste les portions et vois les allergènes et les valeurs par personne.",
+  "sb_p3": "Ajuste les portions et consulte les allergènes et les valeurs par personne.",
   "sb_t4": "Mode cuisine",
   "sb_p4": "Étape par étape, avec minuteur et écran allumé.",
   "sb_t5": "Qu’as-tu chez toi ?",
-  "sb_p5": "Dis ou coche ce que tu as à la maison et vois les recettes qui l’utilisent.",
+  "sb_p5": "Dis ou coche ce que tu as à la maison et découvre les recettes qui l’utilisent.",
   "sb_t6": "Marché de saison",
   "sb_p6": "Les fruits, légumes, poissons et viandes de saison, avec leurs recettes.",
   "sb_t7": "Livre de recettes",
@@ -115,5 +115,5 @@
   "sb_orient": "Calories et allergènes sont donnés à titre indicatif. Le filtre vérifie les ingrédients de la recette, pas le produit que tu achètes ni ses traces éventuelles : lis toujours l’étiquette.",
   "footer_google": "Android et Google Play sont des marques de Google LLC.",
   "sb_desc": "Menu de la semaine selon régime et macros. Filtre d’allergènes. +1 300 recettes.",
-  "sb_caps": "Captures de la version espagnole."
+  "sb_caps": "Captures d’écran de la version en espagnol."
 }
