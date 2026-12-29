@@ -132,9 +132,9 @@ function suena(){v.muted=false;sb.hidden=true;lista()}
 var ver=document.getElementById('ver'),fija=new Image(),tope;
 /* Si el navegador no deja arrancar el vídeo ni en silencio (ahorro de batería o de datos), la intro espera con su imagen y el botón de ver; el toque ya permite el sonido */
 function espera(e){if(i.classList.contains('fuera'))return;if(!e||e.name!=='NotAllowedError')return entra();clearTimeout(tope);sb.hidden=true;fija.alt='';fija.src='assets/ph/ph-espera.jpg';i.insertBefore(fija,ver);ver.hidden=false}
-/* El vídeo empieza en negro: la imagen se funde encima, sin corte */
-function ve(){ver.hidden=true;fija.style.opacity=0;v.muted=false;lista();var p=v.play();if(p&&p.catch)p.catch(entra);tope=setTimeout(entra,20000)}
+/* El vídeo empieza en negro: la imagen se funde encima cuando ya corre, sin corte ni pantalla vacía si tarda en cargar */
+function ve(){if(document.activeElement===ver)document.getElementById('saltar').focus();ver.hidden=true;v.muted=false;lista();var p=v.play();if(p&&p.catch)p.catch(entra);tope=setTimeout(entra,20000)}
 function mudo(){if(i.classList.contains('fuera'))return;v.muted=true;sb.hidden=false;var m=v.play();if(m&&m.catch)m.catch(espera)}
-if(!rm&&!visto){i.hidden=false;document.documentElement.classList.add('conintro');v.src='assets/ph/ph-intro.mp4?v=3';v.addEventListener('ended',entra);v.addEventListener('error',entra);document.getElementById('saltar').addEventListener('click',entra);sb.addEventListener('click',suena);v.addEventListener('click',function(){if(!ver.hidden)ve();else if(v.muted)suena()});ver.addEventListener('click',ve);v.muted=false;var r=v.play();if(r&&r.then)r.then(function(){if(!v.muted)lista()},mudo);tope=setTimeout(entra,20000)}
+if(!rm&&!visto){i.hidden=false;document.documentElement.classList.add('conintro');v.src='assets/ph/ph-intro.mp4?v=3';v.addEventListener('ended',entra);v.addEventListener('error',entra);document.getElementById('saltar').addEventListener('click',entra);sb.addEventListener('click',suena);v.addEventListener('click',function(){if(!ver.hidden)ve();else if(v.muted)suena()});ver.addEventListener('click',ve);v.addEventListener('playing',function(){fija.style.opacity=0});v.muted=false;var r=v.play();if(r&&r.then)r.then(function(){if(!v.muted)lista()},mudo);tope=setTimeout(entra,20000)}
 })();</script>
 </body></html>
