@@ -77,7 +77,6 @@
   "ph_f2": "Những bạch kim hiếm nhất của bạn, ngay trước mắt.",
   "ph_f3_t": "Chế độ săn",
   "ph_f3": "Những gì còn lại trong từng game, kèm hướng dẫn để giành được.",
-  "ph_shots_h": "Ảnh chụp màn hình",
   "ph_plans_h": "Miễn phí và Premium",
   "ph_plans": "Miễn phí, có quảng cáo. Premium là tùy chọn: không quảng cáo và có các chủ đề trò chơi điện tử độc quyền.",
   "ph_faq_h": "Câu hỏi thường gặp",
@@ -113,10 +112,10 @@
   "sb_p6": "Xem trái cây, rau củ, cá và thịt nào đang vào mùa, kèm công thức.",
   "sb_t7": "Sổ công thức",
   "sb_p7": "Công thức cơ bản, nước sốt, món truyền thống và ẩm thực thế giới.",
-  "sb_orient": "Calo và chất gây dị ứng chỉ mang tính tham khảo. Bộ lọc kiểm tra nguyên liệu của công thức, không kiểm tra sản phẩm bạn mua hay lượng vết có trong đó: hãy luôn đọc nhãn.",
+  "sb_orient": "Calo, macro, vitamin, khoáng chất và chất gây dị ứng chỉ mang tính tham khảo. Bộ lọc kiểm tra nguyên liệu của công thức, không kiểm tra sản phẩm bạn mua hay lượng vết có trong đó: hãy luôn đọc nhãn.",
   "footer_google": "Android và Google Play là nhãn hiệu của Google LLC.",
   "sb_desc": "Thực đơn tuần theo chế độ ăn và macro. Bộ lọc chất gây dị ứng. Hơn 1.300 món.",
-  "sb_caps": "Ảnh chụp màn hình từ phiên bản tiếng Tây Ban Nha.",
+  "s_caps": "Ảnh chụp màn hình từ phiên bản tiếng Tây Ban Nha, với dữ liệu mẫu.",
   "sb_mac_h": "Macro của bạn, ngay trước mắt",
   "sb_mac_p": "Đạm, tinh bột và chất béo mỗi ngày, tính theo người, với tỉ lệ do bạn chọn. Tính năng Premium trả phí.",
   "sb_t8": "Ẩm thực thế giới",
@@ -126,5 +125,7 @@
   "ph_f5": "Cúp và bạch kim của bạn, theo từng tháng.",
   "ph_f6_t": "Xếp hạng",
   "ph_f6": "Cấp của bạn so với bạn bè, quốc gia và thế giới.",
-  "ph_prem": "Premium (trả phí): Cấp Hunter và xếp hạng thế giới · Thống kê đầy đủ và “Năm của bạn” · Nên lấy bạch kim game nào, đầy đủ · Chủ đề và khung"
+  "ph_prem": "Premium (trả phí): Cấp Hunter và xếp hạng thế giới · Thống kê đầy đủ và “Năm của bạn” · Nên lấy bạch kim game nào, đầy đủ · Chủ đề và khung",
+  "sb_t9": "Sổ tay",
+  "sb_t10": "Hôm nay"
 }

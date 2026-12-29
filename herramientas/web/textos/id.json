@@ -77,7 +77,6 @@
   "ph_f2": "Platinum terlangkamu, langsung terlihat.",
   "ph_f3_t": "Mode buru",
   "ph_f3": "Yang masih tersisa di setiap game, lengkap dengan panduan untuk meraihnya.",
-  "ph_shots_h": "Tangkapan layar",
   "ph_plans_h": "Gratis dan Premium",
   "ph_plans": "Gratis, dengan iklan. Premium opsional: tanpa iklan dan dengan tema video game eksklusif.",
   "ph_faq_h": "Pertanyaan umum",
@@ -113,10 +112,10 @@
   "sb_p6": "Lihat buah, sayur, ikan, dan daging apa yang sedang musim, lengkap dengan resepnya.",
   "sb_t7": "Buku resep",
   "sb_p7": "Olahan dasar, saus, masakan tradisional, dan masakan dunia.",
-  "sb_orient": "Kalori dan alergen hanya sebagai panduan. Filter memeriksa bahan dalam resep, bukan produk yang kamu beli atau jejak alergennya: selalu baca labelnya.",
+  "sb_orient": "Kalori, makro, vitamin, mineral, dan alergen hanya sebagai panduan. Filter memeriksa bahan dalam resep, bukan produk yang kamu beli atau jejak alergennya: selalu baca labelnya.",
   "footer_google": "Android dan Google Play adalah merek dagang Google LLC.",
   "sb_desc": "Menu mingguan sesuai diet dan makromu. Filter alergen. 1.300+ resep.",
-  "sb_caps": "Tangkapan layar dari versi bahasa Spanyol.",
+  "s_caps": "Tangkapan layar dari versi bahasa Spanyol, dengan data contoh.",
   "sb_mac_h": "Makromu, langsung terlihat",
   "sb_mac_p": "Protein, karbohidrat, dan lemak setiap hari, per orang, dengan pembagian pilihanmu. Fitur Premium berbayar.",
   "sb_t8": "Masakan dunia",
@@ -126,5 +125,7 @@
   "ph_f5": "Trofi dan platinummu, bulan demi bulan.",
   "ph_f6_t": "Peringkat",
   "ph_f6": "Levelmu dibandingkan temanmu, negaramu, dan dunia.",
-  "ph_prem": "Premium (berbayar): Level Hunter dan peringkat dunia · Statistik lengkap dan “Tahunmu” · Platinum apa sekarang, lengkap · Tema dan bingkai"
+  "ph_prem": "Premium (berbayar): Level Hunter dan peringkat dunia · Statistik lengkap dan “Tahunmu” · Platinum apa sekarang, lengkap · Tema dan bingkai",
+  "sb_t9": "Catatan",
+  "sb_t10": "Hari ini"
 }

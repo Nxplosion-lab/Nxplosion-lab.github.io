@@ -77,7 +77,6 @@
   "ph_f2": "Tes platines les plus rares, bien en vue.",
   "ph_f3_t": "Mode chasse",
   "ph_f3": "Ce qu'il te reste, jeu par jeu, avec des guides pour y arriver.",
-  "ph_shots_h": "Captures d'écran",
   "ph_plans_h": "Gratuit et Premium",
   "ph_plans": "Gratuit, avec pub. Premium en option : sans pub et avec des thèmes exclusifs de jeux vidéo.",
   "ph_faq_h": "Questions fréquentes",
@@ -113,10 +112,10 @@
   "sb_p6": "Les fruits, légumes, poissons et viandes de saison, avec leurs recettes.",
   "sb_t7": "Livre de recettes",
   "sb_p7": "Préparations de base, sauces, cuisine traditionnelle et cuisines du monde.",
-  "sb_orient": "Calories et allergènes sont donnés à titre indicatif. Le filtre vérifie les ingrédients de la recette, pas le produit que tu achètes ni ses traces éventuelles : lis toujours l’étiquette.",
+  "sb_orient": "Calories, macros, vitamines, minéraux et allergènes sont donnés à titre indicatif. Le filtre vérifie les ingrédients de la recette, pas le produit que tu achètes ni ses traces éventuelles : lis toujours l’étiquette.",
   "footer_google": "Android et Google Play sont des marques de Google LLC.",
   "sb_desc": "Menu de la semaine selon régime et macros. Filtre d’allergènes. +1 300 recettes.",
-  "sb_caps": "Captures d’écran de la version en espagnol.",
+  "s_caps": "Captures d’écran de la version en espagnol, avec des données d’exemple.",
   "sb_mac_h": "Tes macros en un coup d’œil",
   "sb_mac_p": "Protéines, glucides et lipides de chaque jour, par personne, avec la répartition de ton choix. Fonction Premium, payante.",
   "sb_t8": "Cuisines du monde",
@@ -126,5 +125,7 @@
   "ph_f5": "Tes trophées et tes platines, mois par mois.",
   "ph_f6_t": "Classements",
   "ph_f6": "Ton niveau face à tes amis, à ton pays et au monde.",
-  "ph_prem": "Premium (payant) : Niveau Hunter et classement mondial · Statistiques complètes et « Ton année » · Quoi platiner maintenant, en entier · Thèmes et cadres"
+  "ph_prem": "Premium (payant) : Niveau Hunter et classement mondial · Statistiques complètes et « Ton année » · Quoi platiner maintenant, en entier · Thèmes et cadres",
+  "sb_t9": "Carnet",
+  "sb_t10": "Aujourd’hui"
 }

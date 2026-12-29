@@ -77,7 +77,6 @@
   "ph_f2": "Deine seltensten Platins auf einen Blick.",
   "ph_f3_t": "Jagdmodus",
   "ph_f3": "Was dir noch fehlt, Spiel für Spiel, mit Guides, die dir dabei helfen.",
-  "ph_shots_h": "Screenshots",
   "ph_plans_h": "Kostenlos und Premium",
   "ph_plans": "Kostenlos, mit Werbung. Premium optional: ohne Werbung und mit exklusiven Videospiel-Designs.",
   "ph_faq_h": "Häufige Fragen",
@@ -113,10 +112,10 @@
   "sb_p6": "Welches Obst und Gemüse, welcher Fisch und welches Fleisch Saison haben, mit passenden Rezepten.",
   "sb_t7": "Kochbuch",
   "sb_p7": "Grundrezepte, Soßen, traditionelle Küche und Küchen der Welt.",
-  "sb_orient": "Angaben zu Kalorien und Allergenen dienen nur zur Orientierung. Der Filter prüft die Zutaten des Rezepts, nicht das gekaufte Produkt und auch keine Spuren: Lies immer das Etikett.",
+  "sb_orient": "Angaben zu Kalorien, Makros, Vitaminen, Mineralstoffen und Allergenen dienen nur zur Orientierung. Der Filter prüft die Zutaten des Rezepts, nicht das gekaufte Produkt und auch keine Spuren: Lies immer das Etikett.",
   "footer_google": "Android und Google Play sind Marken von Google LLC.",
   "sb_desc": "Wochenmenü für deine Ernährung und deine Makros. Allergenfilter. 1.300+ Rezepte.",
-  "sb_caps": "Screenshots der spanischen Version.",
+  "s_caps": "Screenshots der spanischen Version mit Beispieldaten.",
   "sb_mac_h": "Deine Makros auf einen Blick",
   "sb_mac_p": "Eiweiß, Kohlenhydrate und Fett für jeden Tag, pro Person, in der Verteilung, die du wählst. Kostenpflichtige Premium-Funktion.",
   "sb_t8": "Küchen der Welt",
@@ -126,5 +125,7 @@
   "ph_f5": "Deine Trophäen und Platins, Monat für Monat.",
   "ph_f6_t": "Ranglisten",
   "ph_f6": "Dein Level im Vergleich zu deinen Freunden, deinem Land und der Welt.",
-  "ph_prem": "Premium (kostenpflichtig): Hunter-Level und Weltrangliste · Volle Statistiken und „Dein Jahr“ · Was als Nächstes platinieren, komplett · Designs und Rahmen"
+  "ph_prem": "Premium (kostenpflichtig): Hunter-Level und Weltrangliste · Volle Statistiken und „Dein Jahr“ · Was als Nächstes platinieren, komplett · Designs und Rahmen",
+  "sb_t9": "Notizbuch",
+  "sb_t10": "Heute"
 }

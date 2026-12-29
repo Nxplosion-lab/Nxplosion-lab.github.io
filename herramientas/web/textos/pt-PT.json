@@ -77,7 +77,6 @@
   "ph_f2": "As tuas platinas mais raras, em destaque.",
   "ph_f3_t": "Modo caça",
   "ph_f3": "O que te falta, jogo a jogo, com guias para o conseguires.",
-  "ph_shots_h": "Capturas de ecrã",
   "ph_plans_h": "Grátis e Premium",
   "ph_plans": "Grátis, com anúncios. Premium opcional: sem anúncios e com temas exclusivos de videojogos.",
   "ph_faq_h": "Perguntas frequentes",
@@ -113,10 +112,10 @@
   "sb_p6": "Que fruta, legumes, peixe e carne estão na época, com as suas receitas.",
   "sb_t7": "Livro de receitas",
   "sb_p7": "Preparações de base, molhos, cozinha tradicional e cozinhas do mundo.",
-  "sb_orient": "As calorias e os alergénios são indicativos. O filtro verifica os ingredientes da receita, não o produto que compras nem os seus vestígios: lê sempre o rótulo.",
+  "sb_orient": "As calorias, os macros, as vitaminas, os minerais e os alergénios são indicativos. O filtro verifica os ingredientes da receita, não o produto que compras nem os seus vestígios: lê sempre o rótulo.",
   "footer_google": "Android e Google Play são marcas da Google LLC.",
   "sb_desc": "Menu semanal segundo a tua dieta e macros. Filtro de alergénios. +1300 receitas.",
-  "sb_caps": "Capturas de ecrã da versão em espanhol.",
+  "s_caps": "Capturas de ecrã da versão em espanhol, com dados de exemplo.",
   "sb_mac_h": "Os teus macros à vista",
   "sb_mac_p": "Proteínas, hidratos e gorduras de cada dia, por pessoa, com a distribuição que escolheres. Funcionalidade Premium, paga.",
   "sb_t8": "Cozinhas do mundo",
@@ -126,5 +125,7 @@
   "ph_f5": "Os teus troféus e platinas, mês a mês.",
   "ph_f6_t": "Rankings",
   "ph_f6": "O teu nível face aos teus amigos, ao teu país e ao mundo.",
-  "ph_prem": "Premium (pago): Nível Hunter e ranking mundial · Estatísticas completas e «O teu ano» · O que platinar agora, completo · Temas e molduras"
+  "ph_prem": "Premium (pago): Nível Hunter e ranking mundial · Estatísticas completas e «O teu ano» · O que platinar agora, completo · Temas e molduras",
+  "sb_t9": "Caderno",
+  "sb_t10": "Hoje"
 }

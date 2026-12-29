@@ -77,7 +77,6 @@
   "ph_f2": "I tuoi platini più rari, in bella vista.",
   "ph_f3_t": "Modalità caccia",
   "ph_f3": "Quello che ti manca, gioco per gioco, con guide per ottenerlo.",
-  "ph_shots_h": "Screenshot",
   "ph_plans_h": "Gratis e Premium",
   "ph_plans": "Gratis, con pubblicità. Premium facoltativo: niente pubblicità e temi esclusivi dedicati ai videogiochi.",
   "ph_faq_h": "Domande frequenti",
@@ -113,10 +112,10 @@
   "sb_p6": "Frutta, verdura, pesce e carne di stagione, con le loro ricette.",
   "sb_t7": "Ricettario",
   "sb_p7": "Preparazioni di base, salse, cucina tradizionale e cucine del mondo.",
-  "sb_orient": "Le informazioni su calorie e allergeni sono solo indicative. Il filtro controlla gli ingredienti della ricetta, non il prodotto che compri né le eventuali tracce: leggi sempre l’etichetta.",
+  "sb_orient": "Le informazioni su calorie, macro, vitamine, minerali e allergeni sono solo indicative. Il filtro controlla gli ingredienti della ricetta, non il prodotto che compri né le eventuali tracce: leggi sempre l’etichetta.",
   "footer_google": "Android e Google Play sono marchi di Google LLC.",
   "sb_desc": "Menù settimanale in base a dieta e macro. Filtro allergeni. Oltre 1.300 ricette.",
-  "sb_caps": "Schermate della versione in spagnolo.",
+  "s_caps": "Schermate della versione in spagnolo, con dati di esempio.",
   "sb_mac_h": "I tuoi macro a colpo d’occhio",
   "sb_mac_p": "Proteine, carboidrati e grassi di ogni giorno, a persona, con la ripartizione che scegli tu. Funzione Premium, a pagamento.",
   "sb_t8": "Cucine del mondo",
@@ -126,5 +125,7 @@
   "ph_f5": "I tuoi trofei e platini, mese per mese.",
   "ph_f6_t": "Classifiche",
   "ph_f6": "Il tuo livello rispetto ai tuoi amici, al tuo Paese e al mondo.",
-  "ph_prem": "Premium (a pagamento): Livello Hunter e classifica mondiale · Statistiche complete e «Il tuo anno» · Cosa platinare adesso, completo · Temi e cornici"
+  "ph_prem": "Premium (a pagamento): Livello Hunter e classifica mondiale · Statistiche complete e «Il tuo anno» · Cosa platinare adesso, completo · Temi e cornici",
+  "sb_t9": "Quaderno",
+  "sb_t10": "Oggi"
 }

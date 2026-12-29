@@ -77,7 +77,6 @@
   "ph_f2": "Tus platinos más raros, a la vista.",
   "ph_f3_t": "Modo caza",
   "ph_f3": "Lo que te falta, juego por juego, con guías para conseguirlo.",
-  "ph_shots_h": "Capturas de pantalla",
   "ph_plans_h": "Gratis y Premium",
   "ph_plans": "Gratis, con anuncios. Premium opcional: sin anuncios y con temas exclusivos de videojuegos.",
   "ph_faq_h": "Preguntas frecuentes",
@@ -113,10 +112,10 @@
   "sb_p6": "Qué fruta, verdura, pescado y carne están de temporada, con sus recetas.",
   "sb_t7": "Recetario",
   "sb_p7": "Elaboraciones básicas, salsas, cocina tradicional y cocinas del mundo.",
-  "sb_orient": "Las calorías y los alérgenos son orientativos. El filtro revisa los ingredientes de la receta, no el producto que compras ni sus trazas: lee siempre la etiqueta.",
+  "sb_orient": "Las calorías, los macros, las vitaminas, los minerales y los alérgenos son orientativos. El filtro revisa los ingredientes de la receta, no el producto que compras ni sus trazas: lee siempre la etiqueta.",
   "footer_google": "Android y Google Play son marcas de Google LLC.",
   "sb_desc": "Menú semanal según tu dieta y tus macros. Filtro de alérgenos. +1300 recetas.",
-  "sb_caps": "Capturas de la versión en español.",
+  "s_caps": "Capturas de la versión en español, con datos de ejemplo.",
   "sb_mac_h": "Tus macros, a la vista",
   "sb_mac_p": "Proteínas, carbohidratos y grasas de cada día, por persona, y el reparto que tú elijas. Función Premium, de pago.",
   "sb_t8": "Cocinas del mundo",
@@ -126,5 +125,7 @@
   "ph_f5": "Tus trofeos y platinos, mes a mes.",
   "ph_f6_t": "Rankings",
   "ph_f6": "Tu nivel frente a tus amigos, tu país y el mundo.",
-  "ph_prem": "Premium (de pago): Nivel Hunter y ranking mundial · Estadísticas completas y «Tu año» · Qué platinar ahora, completo · Temas y marcos"
+  "ph_prem": "Premium (de pago): Nivel Hunter y ranking mundial · Estadísticas completas y «Tu año» · Qué platinar ahora, completo · Temas y marcos",
+  "sb_t9": "Cuaderno",
+  "sb_t10": "Hoy"
 }

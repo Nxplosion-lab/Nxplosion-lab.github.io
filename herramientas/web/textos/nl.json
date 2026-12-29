@@ -77,7 +77,6 @@
   "ph_f2": "Je zeldzaamste platina's, uitgelicht.",
   "ph_f3_t": "Jachtmodus",
   "ph_f3": "Wat je nog mist, game voor game, met gidsen om het te halen.",
-  "ph_shots_h": "Screenshots",
   "ph_plans_h": "Gratis en Premium",
   "ph_plans": "Gratis, met advertenties. Premium is optioneel: geen advertenties en exclusieve gamethema's.",
   "ph_faq_h": "Veelgestelde vragen",
@@ -113,10 +112,10 @@
   "sb_p6": "Welk fruit, welke groente, vis en welk vlees in het seizoen zijn, met bijpassende recepten.",
   "sb_t7": "Kookboek",
   "sb_p7": "Basisbereidingen, sauzen, traditionele keuken en wereldkeukens.",
-  "sb_orient": "Informatie over calorieën en allergenen is slechts indicatief. Het filter controleert de ingrediënten van het recept, niet het product dat je koopt en ook geen sporen: lees altijd het etiket.",
+  "sb_orient": "Informatie over calorieën, macro’s, vitamines, mineralen en allergenen is slechts indicatief. Het filter controleert de ingrediënten van het recept, niet het product dat je koopt en ook geen sporen: lees altijd het etiket.",
   "footer_google": "Android en Google Play zijn handelsmerken van Google LLC.",
   "sb_desc": "Weekmenu’s op basis van je dieet en macro’s. Allergenenfilter. 1.300+ recepten.",
-  "sb_caps": "Schermafbeeldingen van de Spaanse versie.",
+  "s_caps": "Schermafbeeldingen van de Spaanse versie, met voorbeeldgegevens.",
   "sb_mac_h": "Je macro’s in één oogopslag",
   "sb_mac_p": "Eiwitten, koolhydraten en vetten per dag, per persoon, in de verdeling die jij kiest. Betaalde Premium-functie.",
   "sb_t8": "Keukens van de wereld",
@@ -126,5 +125,7 @@
   "ph_f5": "Je trofeeën en platina's, maand na maand.",
   "ph_f6_t": "Ranglijsten",
   "ph_f6": "Je level naast dat van je vrienden, je land en de wereld.",
-  "ph_prem": "Premium (betaald): Hunter-level en wereldranglijst · Volledige statistieken en ‘Jouw jaar’ · Wat nu platina halen, volledig · Thema's en randen"
+  "ph_prem": "Premium (betaald): Hunter-level en wereldranglijst · Volledige statistieken en ‘Jouw jaar’ · Wat nu platina halen, volledig · Thema's en randen",
+  "sb_t9": "Notitieboek",
+  "sb_t10": "Vandaag"
 }
