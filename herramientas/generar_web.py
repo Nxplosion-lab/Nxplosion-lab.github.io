@@ -99,12 +99,13 @@ def comprobar_textos(todos):
 
 def letras(s, code):
     """Ancho de la palabra más larga, en letras latinas: con él los títulos gigantes se ajustan para no partirse ni salirse."""
+    s = s.replace("\u2060", "")  # marca invisible que impide partir una palabra
     if code in ("ja", "zh-Hans", "zh-Hant"):  # se parten entre caracteres, que son anchos
         return max(9, min(12, round(len(s) * 2.3)))
     if code == "th":  # sin espacios: el navegador parte por sílabas
         return 12
     ancho = {"ko": 2.3, "hi": 1.3, "ar": 1.25, "vi": 1.6}.get(code, 1)
-    return max(1, round(max(len(p) for p in re.split(r"[\s\n]|(?<=-)", s)) * ancho))
+    return max(1, round(max(len(p) for p in re.split(r"[ \n]|(?<=-)", s)) * ancho))
 
 
 def bandera(flag, base):
@@ -186,10 +187,12 @@ def pagina(plantilla, code, carpeta, flag, html_lang, todos, tipo):
     def sustituir(m):
         k = m.group(1)
         if k.startswith("n_"):
-            return str(letras(t[k[2:]], code))
+            return str(letras(t[k[2:]].replace("Google Play", "Google\u00a0Play"), code))
         if k in valores:
             return valores[k]
         v = t[k]
+        if tipo in ("platinum_hunter", "saborium") and k in ("play_soon", "ph_final"):
+            v = v.replace("Google Play", "Google\u00a0Play")  # en grande, la marca no se parte
         return v if k in CAMPOS_HTML else html.escape(v, quote=True)
 
     salida = re.sub(r"\{\{([a-z0-9_]+)\}\}", sustituir, plantilla)
