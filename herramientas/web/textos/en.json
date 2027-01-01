@@ -127,5 +127,9 @@
   "ph_f6": "Your level against your friends, your country and the world.",
   "ph_prem": "Premium (paid): Hunter Level and world ranking · Full statistics and “Your year” · What to platinum next, complete · Themes and frames",
   "sb_t9": "Notebook",
-  "sb_t10": "Today"
+  "sb_t10": "Today",
+  "ph_f7_t": "All your progress",
+  "ph_f7": "Your level, your trophies and the game you’re playing now.",
+  "ph_f8_t": "Your library",
+  "ph_f8": "All your games and how far you’ve got in each one."
 }

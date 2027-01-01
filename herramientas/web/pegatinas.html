@@ -1,0 +1,33 @@
+@font-face{font-family:Sofia;font-weight:900;font-display:swap;src:url({{base}}assets/sofia-cyrillic-900.woff2) format('woff2');unicode-range:U+301,U+400-45F,U+490-491,U+2116}
+@font-face{font-family:Sofia;font-weight:900;font-display:swap;src:url({{base}}assets/sofia-latin-ext-900.woff2) format('woff2');unicode-range:U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-167,U+16A-16B,U+16E-17E,U+192,U+218-21B,U+1E9E}
+@font-face{font-family:Sofia;font-weight:900;font-display:swap;src:url({{base}}assets/sofia-latin-900.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2013-2014,U+2018-201A,U+201C-201E,U+2026}
+main{position:relative;z-index:0;isolation:isolate}section{position:relative}
+.s{position:absolute;z-index:5;inset-inline-start:var(--px);top:var(--py);width:var(--w,104px);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg)) scale(var(--k,1));filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:filter .18s}
+.s img{width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}.s.up{--k:1.1;cursor:grabbing;will-change:transform;filter:drop-shadow(0 18px 12px rgba(0,0,0,.4))}
+.s.tx{width:max-content}.tx b{display:block;max-width:min(9.5em,58vw);padding:11px 14px 9px;border:5px solid #fff;border-radius:13px;font:900 24px/.95 Sofia,system-ui,sans-serif;text-align:center;text-transform:uppercase;text-wrap:balance}
+.mq{overflow:hidden;white-space:nowrap;direction:ltr}.mq div{display:inline-flex;align-items:center;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}html.conintro .mq div{animation-play-state:paused}
+.b{padding:54px 18px 60px;text-align:center;overflow:clip}.b>*{position:relative}.b>.fo,.fo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.b:before{content:"";position:absolute;inset:0;z-index:1;background:var(--velo,none)}.b h2,.b>p{z-index:2}
+.b h2{text-wrap:balance;overflow-wrap:break-word}.mo{z-index:3;width:66%;max-width:310px;margin:16px auto 0;transform:rotate(-3deg)}.b:nth-of-type(odd) .mo{transform:rotate(3deg)}
+.mo>img{width:100%;height:auto;border:6px solid #111;border-radius:28px;box-shadow:0 26px 46px rgba(0,0,0,.5)}.mo .s{--w:40%}.mo .s.iz{inset-inline:auto 84%}.mo .s.tx.iz{inset-inline:-18% auto}.mo .s.tx{--px:58%}
+.b>p{max-width:30ch;margin:40px auto 0;font-size:19px;line-height:1.4;font-weight:600;text-wrap:balance}
+.redes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.redes a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px}.redes svg{width:22px;height:22px;fill:currentColor}
+@media(min-width:860px){.b{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:50px;min-height:780px;padding:70px 7vw;text-align:start}.b .mo{grid-column:2;grid-row:1/3;align-self:center;width:min(330px,27vw);max-width:none;margin:0 auto}.b h2{align-self:end}.b>p{align-self:start;margin:26px 0 0;font-size:22px}.b:nth-of-type(odd) .mo{grid-column:1}.b:nth-of-type(odd) h2,.b:nth-of-type(odd)>p{grid-column:2}.tx b{font-size:30px}.mo .tx b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+<!-- CORTE: arriba, estilos; abajo, código -->
+<script>(function(){
+/* Pegatinas que se arrastran. Con el dedo, el gesto vertical sigue moviendo la página; el lateral levanta la pegatina. Ninguna sale de su bloque. */
+var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,z=5;
+document.querySelectorAll('.s').forEach(function(s){
+var x=0,y=0,g0=parseFloat(s.style.getPropertyValue('--r'))||0,g=g0,lim=s.classList.contains('tx')?12:25,vx=0,vy=0,px,py,t,raf,id=null,casa=s.closest('section');
+function pon(){s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');s.style.setProperty('--r',g+'deg')}
+function tope(){var m=casa.getBoundingClientRect(),b=s.getBoundingClientRect(),q=b.width*.35;if(b.left<m.left-q){x+=m.left-q-b.left;vx=Math.abs(vx)*.5}if(b.right>m.right+q){x-=b.right-m.right-q;vx=-Math.abs(vx)*.5}if(b.top<m.top){y+=m.top-b.top;vy=Math.abs(vy)*.5}if(b.bottom>m.bottom){y-=b.bottom-m.bottom;vy=-Math.abs(vy)*.5}}
+function gira(d){g=Math.max(g0-lim,Math.min(g0+lim,g+d))}
+s.addEventListener('pointerdown',function(e){if(e.button)return;cancelAnimationFrame(raf);id=e.pointerId;px=e.clientX;py=e.clientY;t=e.timeStamp;vx=vy=0;if(e.pointerType==='mouse')e.preventDefault()});
+s.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;var dx=e.clientX-px,dy=e.clientY-py,dt=Math.max(8,e.timeStamp-t);
+if(!s.classList.contains('up')){if(Math.abs(dx)+Math.abs(dy)<4)return;if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)){id=null;return}s.classList.add('up');s.style.zIndex=z=z>=9?6:z+1;try{s.setPointerCapture(id)}catch(x){}}
+x+=dx;y+=dy;vx=vx*.5+dx/dt*8;vy=vy*.5+dy/dt*8;gira(Math.max(-3,Math.min(3,dx*.12)));px=e.clientX;py=e.clientY;t=e.timeStamp;tope();pon()});
+function suelta(e){if(e.pointerId!==id)return;id=null;if(!s.classList.contains('up'))return;s.classList.remove('up');if(quieto||e.type==='pointercancel')return;(function f(){x+=vx;y+=vy;gira(vx*.1);vx*=.93;vy*=.93;tope();pon();if(Math.abs(vx)+Math.abs(vy)>.15)raf=requestAnimationFrame(f)})()}
+s.addEventListener('pointerup',suelta);s.addEventListener('pointercancel',suelta);s.addEventListener('dragstart',function(e){e.preventDefault()})});
+/* Una pegatina levantada con el dedo no arrastra la página con ella */
+document.addEventListener('touchmove',function(e){if(e.cancelable&&document.querySelector('.s.up'))e.preventDefault()},{passive:false});
+})();</script>

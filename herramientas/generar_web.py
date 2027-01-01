@@ -97,6 +97,16 @@ def comprobar_textos(todos):
     return fallos
 
 
+def letras(s, code):
+    """Ancho de la palabra más larga, en letras latinas: con él los títulos gigantes se ajustan para no partirse ni salirse."""
+    if code in ("ja", "zh-Hans", "zh-Hant"):  # se parten entre caracteres, que son anchos
+        return max(9, min(12, round(len(s) * 2.3)))
+    if code == "th":  # sin espacios: el navegador parte por sílabas
+        return 12
+    ancho = {"ko": 2.3, "hi": 1.3, "ar": 1.25, "vi": 1.6}.get(code, 1)
+    return max(1, round(max(len(p) for p in re.split(r"[\s\n]|(?<=-)", s)) * ancho))
+
+
 def bandera(flag, base):
     if flag is None:
         return '<span class="zh">繁</span>'
@@ -175,6 +185,8 @@ def pagina(plantilla, code, carpeta, flag, html_lang, todos, tipo):
 
     def sustituir(m):
         k = m.group(1)
+        if k.startswith("n_"):
+            return str(letras(t[k[2:]], code))
         if k in valores:
             return valores[k]
         v = t[k]
@@ -198,6 +210,11 @@ def generar():
     for tipo, (fichero, vuelta, fin) in MUSICA.items():
         suyo = cuerpo.replace("[[fichero]]", fichero).replace("[[vuelta]]", vuelta).replace("[[fin]]", fin)
         plantillas[tipo] = plantillas[tipo].replace("[[musica_css]]", estilos.strip()).replace("[[musica]]\n", suyo)
+    # Las pegatinas que se arrastran (estilos y código), una sola vez, para las páginas de las dos apps
+    with open(os.path.join(WEB, "pegatinas.html"), encoding="utf-8") as f:
+        estilos, _, resto = f.read().partition("<!-- CORTE")
+    for tipo in ("platinum_hunter", "saborium"):
+        plantillas[tipo] = plantillas[tipo].replace("[[pegatinas_css]]", estilos.strip()).replace("[[pegatinas]]\n", resto.partition("-->\n")[2])
     archivos = {}
     if not fallos:
         for code, carpeta, _, flag, html_lang, _ in IDIOMAS:

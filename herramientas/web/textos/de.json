@@ -127,5 +127,9 @@
   "ph_f6": "Dein Level im Vergleich zu deinen Freunden, deinem Land und der Welt.",
   "ph_prem": "Premium (kostenpflichtig): Hunter-Level und Weltrangliste · Volle Statistiken und „Dein Jahr“ · Was als Nächstes platinieren, komplett · Designs und Rahmen",
   "sb_t9": "Notizbuch",
-  "sb_t10": "Heute"
+  "sb_t10": "Heute",
+  "ph_f7_t": "Dein ganzer Fortschritt",
+  "ph_f7": "Dein Level, deine Trophäen und das Spiel, das du gerade spielst.",
+  "ph_f8_t": "Deine Bibliothek",
+  "ph_f8": "Alle deine Spiele und wie weit du in jedem bist."
 }

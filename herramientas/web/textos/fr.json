@@ -127,5 +127,9 @@
   "ph_f6": "Ton niveau face à tes amis, à ton pays et au monde.",
   "ph_prem": "Premium (payant) : Niveau Hunter et classement mondial · Statistiques complètes et « Ton année » · Quoi platiner maintenant, en entier · Thèmes et cadres",
   "sb_t9": "Carnet",
-  "sb_t10": "Aujourd’hui"
+  "sb_t10": "Aujourd’hui",
+  "ph_f7_t": "Toute ta progression",
+  "ph_f7": "Ton niveau, tes trophées et le jeu auquel tu joues en ce moment.",
+  "ph_f8_t": "Ta bibliothèque",
+  "ph_f8": "Tous tes jeux et ton avancée dans chacun."
 }
